@@ -49,15 +49,15 @@ export const BASE_STYLE = `
           background: color-mix(in srgb, var(--dc-idle) 10%, transparent); border: 1px solid color-mix(in srgb, var(--dc-idle) 25%, transparent); }
   .zoom .icon { width: 14px; height: 14px; }
   .zoom:hover { background: color-mix(in srgb, var(--dc-idle) 18%, transparent); color: var(--primary-text-color); }
-  /* Outline buttons: smoked glass, the accent for the main action; never filled. */
+  /* Buttons: never filled (ha-* charter). An outline on a see-through face; the main action gets an accent outline and
+     its icon in the accent color (red for a danger). */
   .btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px;
-         padding: 4px 12px; border-radius: 16px; font-size: 13px; font-weight: 500; color: var(--primary-text-color);
-         background: color-mix(in srgb, var(--dc-idle) 10%, transparent); border: 1px solid color-mix(in srgb, var(--dc-idle) 30%, transparent); }
-  .btn:hover { background: color-mix(in srgb, var(--dc-idle) 18%, transparent); }
+         padding: 4px 12px; border-radius: 18px; font-size: 13px; font-weight: 500; color: var(--primary-text-color);
+         background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+  .btn:hover { background: color-mix(in srgb, var(--b, var(--dc-accent)) 8%, transparent); border-color: color-mix(in srgb, var(--b, var(--dc-accent)) 40%, transparent); }
   .btn .icon { width: 16px; height: 16px; }
-  .btn.main { color: color-mix(in srgb, var(--b, var(--dc-accent)) 60%, var(--primary-text-color)); border-color: color-mix(in srgb, var(--b, var(--dc-accent)) 55%, transparent);
-              background: color-mix(in srgb, var(--b, var(--dc-accent)) 10%, transparent); }
-  .btn.main:hover { background: color-mix(in srgb, var(--b, var(--dc-accent)) 18%, transparent); }
+  .btn.main { color: color-mix(in srgb, var(--b, var(--dc-accent)) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--b, var(--dc-accent)) 60%, transparent); }
+  .btn.main .icon { color: var(--b, var(--dc-accent)); }
   .btn.danger { --b: var(--dc-crit); }
   /* Ring confirmation: at the top of the card, over a veil of the card. */
   .veil { position: absolute; inset: 0; z-index: 2; background: color-mix(in srgb, var(--card-background-color, #fff) 55%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }

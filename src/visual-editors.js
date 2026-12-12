@@ -95,8 +95,6 @@ export class DeviceCardEditor extends HTMLElement {
     const defaults = { ...Object.fromEntries(toggles), ...DEFAULTS };
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (s) => this._label(s.name);
-      this._form.computeHelper = (s) => (s.name === "zoom" ? t(this._hass, this._config, "zoom_helper") : undefined);
       this._form.addEventListener("value-changed", (ev) => {
         ev.stopPropagation();
         this._config = cleanConfig(ev.detail.value, defaults);
@@ -111,10 +109,20 @@ export class DeviceCardEditor extends HTMLElement {
       this._dataDeps = [this._config];
       this._form.data = data;
     }
-    const deps = [lang(h, this._config), this._config.devices];
+    // The schema carries translated option labels: it is built again when the config is given again too (the redraw
+    // asked once the language's translations are in), and set, with new label and helper functions so that the field
+    // names are translated again as well, only when it changed.
+    const deps = [lang(h, this._config), this._config.devices, this._config];
     if (!sameDeps(this._schemaDeps, deps)) {
       this._schemaDeps = deps;
-      this._form.schema = this._schema();
+      const schema = this._schema();
+      const key = JSON.stringify([lang(h, this._config), schema]);
+      if (key !== this._schemaKey) {
+        this._schemaKey = key;
+        this._form.computeLabel = (s) => this._label(s.name);
+        this._form.computeHelper = (s) => (s.name === "zoom" ? t(this._hass, this._config, "zoom_helper") : undefined);
+        this._form.schema = schema;
+      }
     }
   }
 }
