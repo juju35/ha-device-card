@@ -428,3 +428,49 @@ test("the system line adds the system's name to a bare version only", () => {
   assert.equal(sys("other", "Desktop", "Microsoft Windows 11 Pro"), "Microsoft Windows 11 Pro");
   assert.equal(sys("other", "Desktop", "10.0.22631"), "10.0.22631");
 });
+
+test("visual editor: schema and labels set again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...dc.STRINGS.fr };
+  for (const k of Object.keys(fr)) dc.STRINGS.fr[k] = dc.STRINGS.en[k];
+  try {
+    const ed = new dc.DeviceCardEditor();
+    const config = { type: "custom:device-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "low_battery" }), dc.STRINGS.en.low_battery_level);
+    Object.assign(dc.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "low_battery" }), fr.low_battery_level);
+    assert.notEqual(JSON.stringify(form.schema), JSON.stringify(schema), "the option labels are translated");
+    // Nothing changed: the form keeps its schema.
+    const kept = form.schema;
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    assert.equal(form.schema, kept);
+  } finally {
+    Object.assign(dc.STRINGS.fr, fr);
+  }
+});
+
+test("charter: no filled button — an outline on a see-through face, the main action and the ring confirmation in accent", () => {
+  for (const Card of [dc.DeviceCard, dc.DeviceMiniCard]) {
+    const css = html(newCard({}, makeHass(), Card)).match(/<style>([\s\S]*?)<\/style>/)[1];
+    // Every rule that styles a text button (outside of hover) leaves its face see-through.
+    for (const [, sel, body] of css.matchAll(/([^{}]*\.btn[^{}]*)\{([^}]*)\}/g)) {
+      if (/:hover/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    const btn = css.match(/\.btn \{([^}]*)\}/)[1];
+    assert.match(btn, /border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
+    assert.match(btn, /border-radius: 18px/);
+    assert.match(css, /\.btn\.main \{ color: color-mix\(in srgb, var\(--b, var\(--dc-accent\)\) 40%[^}]*border-color: color-mix\(in srgb, var\(--b, var\(--dc-accent\)\) 60%, transparent\); \}/);
+    assert.match(css, /\.popup \{ position: absolute;[^}]*top: 8px/);
+  }
+});
