@@ -7,18 +7,16 @@ import { clampInt, esc, fmtAgo, fmtBytes, fmtNum, fmtPct, fmtSpan, intlLocale, n
 import { findDevices, modelName, notifyService, ringPayload } from "./devices-companion-app.js";
 import { NO_WIFI, activityKey, connectionType, readDevice } from "./reading-device.js";
 import { RING_STYLE, ringSvg } from "./battery-ring.js";
-import { MOBILE_APP_LOGO, SCENE_STYLE, deviceSceneSvg, headerState, isNight, textWidth } from "./illustrated-header.js";
+import { MOBILE_APP_LOGO, SCENE_STYLE, deviceSceneSvg, fitScene, headerState, isNight, textWidth } from "./illustrated-header.js";
 import { BASE_STYLE, FULL_STYLE, MINI_STYLE, morph, sameDeps, watchOutside } from "./styles.js";
 import { STRINGS } from "./i18n/strings.js";
 
-export let _uid = 0;
 
 export class DeviceBase extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
     this._html = "";
-    this._uid = ++_uid;
     this._toggled = new Map();
     this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
     // Enter / Space on an element with the button role acts as a click, as on a <button>; Escape closes the popup.
@@ -185,6 +183,7 @@ export class DeviceBase extends HTMLElement {
       const out = box && (r.top < box.top - 0.5 || r.bottom > floor + 0.5);
       if (out || widths.some((w) => w > avail + 0.01)) t.classList.add("pill-dot");
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .sub, .chip)", 0.62);
   }
 
   _onClick(ev) {
@@ -297,7 +296,7 @@ export class DeviceBase extends HTMLElement {
     const line = [sub, this._seenText(items, single)].filter(Boolean).join(" · ");
     return `
       <div class="banner${isNight(this._hass, c) ? " night" : ""}">
-        ${deviceSceneSvg(this._uid, items)}
+        ${deviceSceneSvg(items)}
         <div class="ground"></div>
         <div class="htext">
           ${badge}

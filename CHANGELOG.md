@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a desk by the window, your own devices on it, larger, with their battery level in figures on their screen.
+- The car parks in the street, seen through the window, its level on a tag.
+- A device not seen for a while shows an amber clock on its dark screen. The charging bolt and cable, the blinking low battery, the caret and the level bars are kept.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.1.8 - 2026-12-12
 
 ### Fixes
