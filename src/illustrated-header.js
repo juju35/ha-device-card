@@ -135,10 +135,12 @@ export const deviceSceneSvg = (items) => {
   const width = (it) => DV_WIDTH[it.dev.kind] || DV_WIDTH.other;
   const total = list.reduce((s, it) => s + width(it), 0) + DV_GAP * Math.max(0, list.length - 1);
   // A tall device keeps clear of the mini card's button, in the top right corner.
-  const last = list.at(-1);
-  const tall = last ? (DV_HEIGHT[last.dev.kind] ?? DV_HEIGHT.other) * 1.45 > 40 : false;
+  const height = (it) => DV_HEIGHT[it.dev.kind] ?? DV_HEIGHT.other;
+  // A short row is drawn larger, up to 46 px high.
+  const most = list.length ? Math.min(1.9, 46 / Math.max(...list.map(height))) : 1;
+  const tall = list.length > 0 && height(list.at(-1)) * most > 34;
   const right = tall ? 398 : 424;
-  const k = total ? Math.min(1.45, (right - (list.length > 1 ? 280 : 300)) / total) : 1;
+  const k = total ? Math.min(most, (right - (list.length > 1 ? 280 : 300)) / total) : 1;
   let x = 0;
   const end = (428 - (right - total * k)) / k;
   const devs = list
