@@ -405,9 +405,11 @@ test("the illustrated header: the devices on a desk, night from the sun or the o
   assert.equal(night({}, null, true), true);
   assert.equal(night({ illustration_theme: "night" }, "above_horizon", false), true);
   assert.equal(night({ illustration_theme: "day" }, "below_horizon", true), false);
-  const a = html(newCard()).match(/id="(dv-win-\d+)"/)[1];
-  const b = html(newCard()).match(/id="(dv-win-\d+)"/)[1];
-  assert.notEqual(a, b, "each card has its own svg ids");
+  // Nothing in the picture carries an id: two cards on a page never share one.
+  assert.doesNotMatch(/<svg class="dv-scene"[\s\S]*?<div class="ground"/.exec(h)[0], / id="/);
+  // The car parks in the street; the others stand on the desk with their level.
+  assert.match(h, /class="dv-road"[\s\S]*class="dv-dev car"[\s\S]*class="dv-desk"/);
+  assert.match(h, /class="dv-pct"[^>]*>\d+%</);
   const classic = html(newCard({ illustration: false }));
   assert.doesNotMatch(classic, /class="banner|dv-scene/);
   assert.match(classic, /class="header"/);
