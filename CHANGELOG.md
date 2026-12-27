@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 - 2026-12-27
+
+### Fixes
+- **Header**: the car parked behind the window is a new, more detailed green one.
+
 ## 1.2.0 - 2026-12-22
 
 ### Features
