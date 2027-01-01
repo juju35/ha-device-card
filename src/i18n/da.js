@@ -91,6 +91,7 @@ export default {
   title: "Titel (valgfri)",
   show_title: "Vis titel",
   show_subtitle: "Vis undertitel",
+  animations: "Animationer",
   illustration: "Animeret illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatisk (følger temaet)",
