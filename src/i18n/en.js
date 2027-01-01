@@ -91,6 +91,7 @@ export default {
   title: "Title (optional)",
   show_title: "Show title",
   show_subtitle: "Show subtitle",
+  animations: "Animations",
   illustration: "Animated illustration",
   illustration_theme: "Illustration theme",
   theme_auto: "Automatic (follows the theme)",

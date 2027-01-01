@@ -91,6 +91,7 @@ export default {
   title: "Titlu (opțional)",
   show_title: "Afișează titlul",
   show_subtitle: "Afișează subtitlul",
+  animations: "Animații",
   illustration: "Ilustrație animată",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

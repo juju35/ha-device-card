@@ -91,6 +91,7 @@ export default {
   title: "Cím (nem kötelező)",
   show_title: "Cím megjelenítése",
   show_subtitle: "Alcím megjelenítése",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

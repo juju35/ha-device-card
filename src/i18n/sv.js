@@ -91,6 +91,7 @@ export default {
   title: "Titel (valfri)",
   show_title: "Visa titel",
   show_subtitle: "Visa undertitel",
+  animations: "Animationer",
   illustration: "Animerad illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt (följer temat)",

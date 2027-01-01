@@ -44,7 +44,7 @@ export const cleanConfig = (value, defaults) => {
 export class DeviceCardEditor extends HTMLElement {
   // [name, default]
   static get toggles() {
-    return [["illustration", true], ["show_title", true], ["show_subtitle", true], ...TOGGLES.map((n) => [n, true])];
+    return [["illustration", true], ["animations", true], ["show_title", true], ["show_subtitle", true], ...TOGGLES.map((n) => [n, true])];
   }
 
   setConfig(config) {

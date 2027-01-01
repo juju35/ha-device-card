@@ -91,6 +91,7 @@ export default {
   title: "Názov (voliteľný)",
   show_title: "Zobraziť názov",
   show_subtitle: "Zobraziť podnázov",
+  animations: "Animácie",
   illustration: "Animovaná ilustrácia",
   illustration_theme: "Téma ilustrácie",
   theme_auto: "Automaticky (podľa témy)",

@@ -91,6 +91,7 @@ export default {
   title: "Заголовок (необов'язково)",
   show_title: "Показувати заголовок",
   show_subtitle: "Показувати підзаголовок",
+  animations: "Анімації",
   illustration: "Анімована ілюстрація",
   illustration_theme: "Тема ілюстрації",
   theme_auto: "Автоматично (за темою)",
